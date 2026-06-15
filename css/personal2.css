@@ -1,0 +1,1016 @@
+/* ==========================================================================
+   [유지] 페이지 전환 모션 (기존 코드 그대로 유지)
+   ========================================================================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+.page {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ==========================================================================
+   1페이지 설정 (글자 없이 이미지로만 화면을 가득 채웁니다)
+   ========================================================================== */
+.page.s1, .page {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  
+  /* 보내주신 SONY 이미지 경로 */
+   background-image: url('../img/team3/슬라이드1-2.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 2 페이지 메인 섹션 전체 프레임 고정 */
+/*------------------------------------------------*/
+.page.s2 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team3/슬라이드2.png'); /* 배경 이미지 경로 설정 */
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s2 .analysis-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px; /* 이미지 원본 비율 보호용 맥스 너비 */
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* [메인 타이틀] 상단 두 줄 타이틀 고유 위치 */
+.page.s2 .main-title {
+  position: absolute;
+  top: 7%;
+  left: -12%;
+  font-size: 2.5vw;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* [중앙 비디오 구획] 비디오 화면 박스 중심 영역 */
+.page.s2 .video-container-space {
+  position: absolute;
+  top: 11.5%;
+  left: 31%;
+  width: 38%;
+  height: 44%;
+}
+
+/* 하단 3개 카드 박스의 절대 좌표 기준 정의 */
+.page.s2 .analysis-cards-wrapper {
+  position: absolute;
+  bottom: 23.5%; /* 이미지 최하단 박스 위치 레이아웃 정렬 */
+  left: 2;
+  width: 120%;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/*------------------------------------------------*/
+/* [★ 1단계: 묶음별 그룹 위치 제어] 
+   각 칸을 완전히 독립시켜 직접 상하좌우 조절하는 공간 (!important 제거) */
+/*------------------------------------------------*/
+.page.s2 .analysis-cards-wrapper .card-box {
+  width: 30.5%; /* 각 배경 네모 칸의 너비 비율 */
+  display: flex;
+  flex-direction: column;
+  text-align: center; /* 이미지처럼 중앙 정렬 처리 */
+  
+  /* 박스 단위 개별 상하좌우 이동 활성화 */
+  position: relative;
+}
+
+/* [위치 조절 가이드]
+  - top: 음수(-px, -vw)는 위로 / 양수(px, vw)는 아래로 이동
+  - left: 음수(-px, -vw)는 왼쪽으로 / 양수(px, vw)는 오른쪽으로 이동
+  ※ 변경 시 숫자 뒤에 px 또는 vw 단위를 반드시 붙여주세요!
+*/
+
+/* 1열 전체 (제품 주도권 칸 묶음 - 소제목 + 설명글 통째로 이동) */
+.page.s2 .analysis-cards-wrapper .cb1 { 
+  top: 0px; 
+  left: -130px; 
+}
+
+/* 2열 전체 (시각적 동인 칸 묶음 - 소제목 + 설명글 통째로 이동) */
+.page.s2 .analysis-cards-wrapper .cb2 { 
+  top: 0px; 
+  left: -150px; 
+}
+
+/* 3열 전체 (정보 우선순위 칸 묶음 - 소제목 + 설명글 통째로 이동) */
+.page.s2 .analysis-cards-wrapper .cb3 { 
+  top: 0px; 
+  left: -150px; 
+}
+
+
+/*------------------------------------------------*/
+/* [★ 2단계: 상단 소제목 글자 제어]
+   제품 주도권 / 시각적 동인 / 정보 우선순위 */
+/*------------------------------------------------*/
+.page.s2 .card-box .card-title {
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0;
+  
+  /* 소제목 단독 상하좌우 무브먼트 활성화 */
+  position: relative;
+}
+
+/* 각 칸의 소제목별 크기, 아래 설명과의 마진, 독립 좌표 이동 */
+/* 전체 그룹은 두고 '글자만 따로' 올리거나 내리고 싶을 때 top/left를 사용하세요 */
+.page.s2 .card-box .card-title.ct1 { font-size: 1.6vw; margin-bottom: 3.5vw; top: 0px; left: 0px; }
+.page.s2 .card-box .card-title.ct2 { font-size: 1.6vw; margin-bottom: 3.5vw; top: 0px; left: 0px; }
+.page.s2 .card-box .card-title.ct3 { font-size: 1.6vw; margin-bottom: 3.5vw; top: 0px; left: 0px; }
+
+
+/*------------------------------------------------*/
+/* [★ 3단계: 하단 본문 설명 글자 제어]
+   이미지와 동일하게 줄바꿈 및 간격 세밀 가공 */
+/*------------------------------------------------*/
+.page.s2 .card-box .card-desc {
+  font-weight: 400;
+  color: #d1d1d1; /* 은은한 화이트 그레이 톤 채택 */
+  line-height: 1.55;
+  word-break: keep-all;
+  margin: 0;
+  
+  /* 설명글 단독 상하좌우 무브먼트 활성화 */
+  position: relative;
+}
+
+/* 각 칸의 본문 설명글 크기 조정 및 오프셋 위치 입력 조절 */
+/* 제목은 두고 '설명글만 단독으로' 미세 조정할 때 top/left 수치를 변경합니다 */
+.page.s2 .card-box .card-desc.cd1 { font-size: 1.0vw; top: 0px; left: 0px; }
+.page.s2 .card-box .card-desc.cd2 { font-size: 1.0vw; top: 0px; left: 0px; }
+.page.s2 .card-box .card-desc.cd3 { font-size: 0.95vw; top: 0px; left: 0px; line-height: 1.45; }
+
+/* 3 페이지 메인 섹션 전체 프레임 고정 */
+/*------------------------------------------------*/
+.page.s3 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team3/슬라이드3.png'); /* 배경 이미지 경로 설정 */
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s3 .analysis-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px; /* 이미지 원본 비율 보호용 맥스 너비 */
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* [메인 타이틀] 상단 타이틀 고유 위치 고정 */
+.page.s3 .main-title {
+  position: absolute;
+  top: 7.5%;
+  left: 5.5%;
+  font-size: 2.5vw;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* [정렬 컨테이너 백업] 기존 컨테이너가 글씨를 묶어 강제 정렬하던 간섭 차단 */
+.page.s3 .content-container {
+  position: static; /* 내부 요소들이 개별 absolute 좌표를 갖도록 static 변경 */
+  width: 100%;
+  height: 100%;
+}
+
+
+/*------------------------------------------------*/
+/* [★ 1단계: 묶음별 그룹 위치 제어] 
+   좌/우 대형 구획 타이틀 영역을 완전히 독립시켜 배치 */
+/*------------------------------------------------*/
+.page.s3 .group {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 좌측 전체 대구획 타이틀 라인 위치 */
+.page.s3 .tech-reality {
+  top: 17.5%;
+  left: 5.5%;
+  width: 43.5%;
+}
+
+/* 우측 전체 대구획 타이틀 라인 위치 */
+.page.s3 .market-perception {
+  top: 17.5%;
+  right: 6.5%;
+  width: 43.5%;
+}
+
+
+/*------------------------------------------------*/
+/* [★ 2단계: 최상단 영문 서브 캡션 및 소제목 글자 제어] */
+/*------------------------------------------------*/
+.page.s3 .group .sub-caption {
+  position: relative;
+  top: 0.5vw;              /* ↓ 아래로 이동 */
+  font-size: 1.1vw;
+  color: #a0aec0;
+  margin: 0 0 0.4vw 0;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.page.s3 .group .group-title {
+  position: relative;
+  top: 1.5vw;              /* ↓ 아래로 이동 */
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+.page.s3 .market-perception .group-title {
+  position: relative;
+  left: 2vw; /* 숫자 늘릴수록 오른쪽으로 이동 */
+}
+/* 각 구획 소제목 글자 크기 미세조정 */
+.page.s3 .group .group-title.gt1 { font-size: 1.35vw; }
+.page.s3 .group .group-title.gt2 { font-size: 1.35vw; }
+
+
+/*------------------------------------------------*/
+/* [★ 3단계: 본문 설명 텍스트 박스 제어] 
+   ★★ 가장 중요: 배경에 그려진 4개의 네모 칸 좌표를 개별 절대좌표(absolute)로 강제 지정 */
+/*------------------------------------------------*/
+.page.s3 .text-box {
+  position: absolute; /* 개별 박스를 배경 판때기에 박아버림 */
+  width: 35vw;        /* 배경 칸의 내부 가로폭에 맞춤 */
+  height: 10vw;       /* 배경 칸의 내부 세로높이에 맞춤 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 칸 내부에서 수직 중앙정렬 */
+  align-items: center;     /* 칸 내부에서 수평 중앙정렬 */
+}
+
+/* --- [좌측 박스 2개 개별 위치 조절] --- */
+/* 좌측 첫 번째 칸 (업계 최상위 노이즈 캔슬링) */
+.page.s3 .tech-reality .text-box:nth-of-type(1) {
+  top: 7vw;
+  left: 3.5vw;
+}
+/* 좌측 두 번째 칸 (마스터링 엔지니어 협업) */
+.page.s3 .tech-reality .text-box:nth-of-type(2) {
+  top: 16.5vw;
+  left: 3.5vw;
+}
+
+/* --- [우측 박스 2개 개별 위치 조절] --- */
+/* 우측 첫 번째 칸 (혁신 체감 부족 및) */
+.page.s3 .market-perception .text-box:nth-of-type(1) {
+  top: 6.5vw;
+  right: 2.5vw;
+}
+/* 우측 두 번째 칸 (애플 생태계 중심) */
+.page.s3 .market-perception .text-box:nth-of-type(2) {
+  top: 16.5vw;
+  right: 2.5vw;
+}
+
+/* 메인 본문 텍스트 스타일 */
+.page.s3 .text-box .main-text {
+  display: block;
+  font-size: 1.2vw;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+  word-break: keep-all;
+}
+
+/* 괄호 안 서브 텍스트 스타일 */
+.page.s3 .text-box .sub-text {
+  display: block;
+  font-size: 1vw;
+  font-weight: 500;
+  color: #cbd5e1;
+  margin-top: 0.5vw;
+}
+
+
+/*------------------------------------------------*/
+/* [★ 4단계: 최하단 전략적 전환 화살표 배너 제어] 
+   완벽하게 독립된 절대좌표로 하단 흰색 화살표 영역 중앙에 바인딩 */
+/*------------------------------------------------*/
+.page.s3 .strategic-pivot {
+  position: absolute;
+  bottom: 10%;       /* 하단 화살표 그래픽의 수직 중앙 정착 */
+  left: 5.5%;
+  width: 89%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.page.s3 .strategic-pivot .arrow-banner {
+  width: 100%;
+  /* 화살표 왼쪽 촉 부분을 완벽히 건너뛰고 글씨를 밀어 넣어 주는 핵심 여백 */
+  padding: 1.5vw 0 1.5vw 21vw; 
+  box-sizing: border-box;
+}
+
+.page.s3 .arrow-banner p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vw; /* 첫째 줄과 둘째 줄 사이 간격 */
+}
+
+/* 첫 줄: 전략적 전환 (강조 폰트) */
+.page.s3 .arrow-banner .pivot-title {
+  font-size: 1.5vw;
+  font-weight: 800;
+  color: #000000; /* 흰색 화살표 위 검은 글씨 */
+  line-height: 1.5;
+}
+
+/* 둘째 줄: 세부 설명 디스크립션 */
+.page.s3 .arrow-banner .pivot-desc {
+  font-size: 1.3vw;
+  font-weight: 600;
+  color: #000000; /* 흰색 화살표 위 검은 글씨 */
+  line-height: 1.5;
+}
+
+/*------------------------------------------------*/
+.page.s4 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url('../img/team3/슬라이드4.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s4 .timeline-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/*------------------------------------------------*/
+/* 메인 타이틀 */
+/*------------------------------------------------*/
+.page.s4 .main-title {
+  position: absolute;
+
+  top: 7%;
+  left: 5%;
+
+  margin: 0;
+
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #fff;
+}
+
+/*------------------------------------------------*/
+/* 공통 텍스트 그룹 */
+/*------------------------------------------------*/
+.page.s4 .content-group {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  color: #fff;
+}
+
+.page.s4 .content-group p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.page.s4 .content-group p:nth-child(1) {
+  font-size: 0.9vw;
+  font-weight: 800;
+}
+
+.page.s4 .content-group p:nth-child(2) {
+  font-size: 1vw;
+  font-weight: 800;
+}
+
+.page.s4 .content-group p:nth-child(3) {
+  font-size: 0.9vw;
+  font-weight: 600;
+  color: #d6d6d6;
+}
+
+/*------------------------------------------------*/
+/* 위치 설정 */
+/* 여기 숫자만 바꾸면 됨 */
+/*------------------------------------------------*/
+
+/* 상단 좌측 */
+.page.s4 .hook {
+  top: 27%;
+  left: 12%;
+}
+
+/* 하단 좌측 */
+.page.s4 .design {
+  top: 76%;
+  left: 23%;
+}
+
+/* 상단 중앙 */
+.page.s4 .structure {
+  top: 27%;
+  left: 41.5%;
+}
+
+/* 하단 중앙 */
+.page.s4 .usability {
+  top: 76%;
+  left: 53%;
+}
+
+/* 상단 우측 */
+.page.s4 .sound {
+  top: 27%;
+  left: 73.5%;
+}
+
+/* 하단 우측 */
+.page.s4 .ending {
+  top: 76%;
+  left: 81%;
+}
+
+/*------------------------------------------------*/
+.page.s5 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url('../img/team3/슬라이드5.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s5 .concept-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/*------------------------------------------------*/
+/* 메인 카피 */
+/*------------------------------------------------*/
+.page.s5 .main-copy {
+  position: absolute;
+
+  top: 8%;
+  left: 5%;
+
+  color: #fff;
+}
+
+.page.s5 .main-copy p {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.page.s5 .main-copy p:first-child,
+.page.s5 .main-copy p:last-child {
+  font-size: 2.5vw;
+  font-weight: 800;
+}
+
+/*------------------------------------------------*/
+/* 공통 그룹 */
+/*------------------------------------------------*/
+.page.s5 .content-group {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+
+  color: #fff;
+}
+
+.page.s5 .content-group p {
+  margin: 0;
+}
+
+.page.s5 .content-group .title {
+  font-size: 1.5vw;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.page.s5 .content-group .subtitle {
+  margin-top: 0.5vw;
+
+  font-size: 0.9vw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.page.s5 .content-group .desc {
+  margin-top: 0.5vw;
+
+  font-size: 0.7vw;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #d6d6d6;
+}
+
+/*------------------------------------------------*/
+/* 위치 제어 */
+/* 숫자만 바꿔서 직접 조정 */
+/*------------------------------------------------*/
+
+/* 우측 상단 */
+.page.s5 .decomposition {
+  top: 16%;
+  right: 0%;
+  width: 24%;
+}
+
+/* 좌측 하단 */
+.page.s5 .essence {
+  bottom: 8%;
+  left: 5%;
+  width: 28%;
+}
+
+/* 우측 하단 */
+.page.s5 .order {
+  bottom: 8%;
+  right: 0%;
+  width: 26%;
+}
+
+/*------------------------------------------------*/
+.page.s6 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url('../img/team3/슬라이드6.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s6 .object-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/*------------------------------------------------*/
+/* 메인 타이틀 */
+/*------------------------------------------------*/
+.page.s6 .main-title {
+  position: absolute;
+
+  top: 5%;
+  left: 4%;
+
+  margin: 0;
+
+  color: #ffffff;
+  font-size: 2.5vw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/*------------------------------------------------*/
+/* 공통 그룹 */
+/*------------------------------------------------*/
+.page.s6 .content-group {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+
+  color: #ffffff;
+}
+
+.page.s6 .content-group p {
+  margin: 0;
+}
+
+.page.s6 .content-group .label {
+  font-size: 1.2vw;
+  font-weight: 500;
+  margin-bottom: 0.4vw;
+}
+
+.page.s6 .content-group .desc {
+  font-size: 0.9vw;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #d7d7d7;
+}
+
+/*------------------------------------------------*/
+/* 개별 위치 조정 */
+/* 숫자만 수정하면 됨 */
+/*------------------------------------------------*/
+
+/* 우측 상단 */
+.page.s6 .curves {
+  top: 22%;
+  right: 6%;
+  width: 24%;
+}
+
+/* 좌측 하단 */
+.page.s6 .texture {
+  bottom: 8%;
+  left: 14%;
+  width: 28%;
+  text-align: center;
+}
+
+/* 우측 하단 */
+.page.s6 .interface {
+  bottom: 8%;
+  right: 8%;
+  width: 22%;
+  text-align: center;
+}
+
+/*------------------------------------------------*/
+.page.s7 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url('../img/team3/슬라이드7.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.page.s7 .object-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/*------------------------------------------------*/
+/* 상단 타이틀 영역 */
+/*------------------------------------------------*/
+.page.s7 .page-header {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  margin: 0;
+}
+
+.page.s7 .page-header h2 {
+  font-size: 2vw;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 0.3vw 0;
+  line-height: 1.2;
+}
+
+.page.s7 .page-header h1 {
+  font-size: 2.5vw;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/*------------------------------------------------*/
+/* 공통 스타일 (헤더 및 모든 칸 absolute 적용) */
+/*------------------------------------------------*/
+.page.s7 .th-title,
+.page.s7 .th-problem,
+.page.s7 .th-solution,
+.page.s7 .cell {
+  position: absolute;
+  color: #ffffff;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 헤더 글자 기본 세팅 */
+.page.s7 .th-title,
+.page.s7 .th-problem,
+.page.s7 .th-solution {
+  font-size: 1.4vw;
+  font-weight: 700;
+}
+
+/* 내용 칸 글자 기본 세팅 */
+.page.s7 .cell {
+  font-size: 1vw;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* 개선 영역 타이틀만 폰트 살짝 크게 강조 */
+.page.s7 .area-1,
+.page.s7 .area-2,
+.page.s7 .area-3 {
+  font-size: 1.2vw;
+  font-weight: 700;
+}
+
+/* 기존 한계 글자색 흐리게 은회색 처리 */
+.page.s7 .prob-1,
+.page.s7 .prob-2,
+.page.s7 .prob-3 {
+  color: #d7d7d7;
+}
+
+/* 솔루션 글자 박스 너비 제한 및 좌우 여백 확보 (줄바꿈 최적화) */
+.page.s7 .th-solution,
+.page.s7 .sol-1,
+.page.s7 .sol-2,
+.page.s7 .sol-3 {
+  width: 38%; /* 솔루션 박스 영역의 크기 고정 */
+}
+
+
+/*------------------------------------------------*/
+/* 🛠️ [초정밀 개별 위치 조절 조작판] */
+/* 배경 이미지 눈금에 맞게 top과 left를 각각 입력하세요. */
+
+/* --- 0. 테이블 헤더 위치 --- */
+.page.s7 .th-title    { top: 26%; left: 13%; }
+.page.s7 .th-problem  { top: 26%; left: 39%; }
+.page.s7 .th-solution { top: 26%; left: 58%; }
+
+/* --- 1. 노이즈 캔슬링 시각화 라인 위치 --- */
+.page.s7 .area-1 { top: 40%; left: 10%; }
+.page.s7 .prob-1 { top: 40%; left: 35%; }
+.page.s7 .sol-1  { top: 40%; left: 58%; }
+
+/* --- 2. 기능 체감 강화 라인 위치 --- */
+.page.s7 .area-2 { top: 60%; left: 12%; }
+.page.s7 .prob-2 { top: 60%; left: 38%; }
+.page.s7 .sol-2  { top: 60%; left: 58%; }
+
+/* --- 3. 감정적 몰입 라인 위치 --- */
+.page.s7 .area-3 { top: 80%; left: 13%; }
+.page.s7 .prob-3 { top: 80%; left: 36%; }
+.page.s7 .sol-3  { top: 78%; left: 57%; } /* 줄수가 많아 위로 살짝(76%) 당김 */
+
+/* ==========================================================================
+   7. 8페이지 사용한 기술 및 전체 정리 레이아웃
+   ========================================================================== */
+/* ==========================================================================
+   7. 8페이지 사용한 기술 및 전체 정리 레이아웃 (% 위치 제어 버전)
+   ========================================================================== */
+.page.s8 {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-image: url('../img/team3/슬라이드8.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #06101e;
+}
+
+/* [1] 상단 메인 타이틀 위치 */
+.s8-main-title {
+  position: absolute;
+  top: 3%;                 /* 💡 % 단위로 변경 */
+  left: 5%;                /* 💡 % 단위로 변경 */
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 2.5vw;          
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* [2] 중앙 콘텐츠 레이아웃 컨테이너 */
+.s8-content-container {
+  position: absolute;
+  top: 17.5%;                /* 💡 % 단위로 변경 */
+  left: 7%;                /* 💡 % 단위로 변경 */
+  width: 89.6%;              /* 💡 % 단위로 변경 */
+  height: 59.5%;             /* 💡 % 단위로 변경 */
+}
+
+/* 카테고리 영문 소제목 스타일 */
+.s8-group-category {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 1vw;         
+  font-weight: 500;
+  color: #ffffff;
+  display: block;
+  text-align: center;
+  margin-bottom: 5.5%;       /* 💡 콘텐츠 컨테이너 내부 비율에 맞게 마진 조정 */
+  letter-spacing: -0.01em;
+}
+
+/* 글자 상자 공통 텍스트 스타일 */
+.s8-box-text {
+  position: absolute;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.s8-box-text strong {
+  font-size: 1.25vw;         
+  font-weight: 700;
+  margin-bottom: 1%;         /* 💡 % 단위로 변경 */
+  letter-spacing: -0.02em;
+}
+
+.s8-box-text span {
+  font-size: 1vw;         
+  font-weight: 400;
+  line-height: 1.45;
+  color: #e0e0e0;
+}
+
+/* --------------------------------------------------------------------------
+   ★ 개별 블록 위치 설정 (이제 부모 컨테이너(height: 59.5%) 내에서의 % 비율로 작동합니다)
+   -------------------------------------------------------------------------- */
+
+/* 왼쪽 AI 영역 전체 묶음 위치 */
+.s8-left-group {
+  position: absolute;
+  top: 8.5%;                 /* 💡 부모 대비 % 위치 */
+  left: 6.2%;
+  width: 23.5%;
+  height: 85%;               /* 💡 내부에서 차지할 세로 비율 */
+}
+
+/* 왼쪽 1번 박스 글씨 (AI 프로그램) */
+.s8-box-text.item1 {
+  top: 15%;                /* 💡 % 단위로 변경 */
+  left: 0;
+  width: 100%;
+  height: 17%;               /* 💡 % 단위로 변경 */
+}
+
+/* 왼쪽 2번 박스 글씨 (Visuals) */
+.s8-box-text.item2 {
+  top: 47%;                /* 💡 % 단위로 변경 */
+  left: 0;
+  width: 100%;
+  height: 19%;               /* 💡 % 단위로 변경 */
+}
+
+/* 왼쪽 3번 박스 글씨 (Audio) */
+.s8-box-text.item3 {
+  top: 83%;                  /* 💡 % 단위로 변경 */
+  left: 0;
+  width: 100%;
+  height: 19%;               /* 💡 % 단위로 변경 */
+}
+
+/* 오른쪽 어도비 영역 전체 묶음 위치 */
+.s8-right-group {
+  position: absolute;
+  top: 4.5%;                 /* 💡 부모 대비 % 위치 */
+  right: 19%;
+  width: 27.8%;
+  height: 85%;               /* 💡 내부에서 차지할 세로 비율 */
+}
+
+/* 오른쪽 큰 박스 글씨 (애프터이펙트...) */
+.s8-box-text.adobe-box {
+  top: 47%;                  /* 💡 % 단위로 변경 */
+  left: 37%;
+  width: 100%;
+  height: 31%;               /* 💡 % 단위로 변경 */
+}
+
+
+/* --------------------------------------------------------------------------
+   [3] 하단 총평/정리 텍스트 블록 (전체 화면 .page.s8 기준 absolute)
+   -------------------------------------------------------------------------- */
+.s8-bottom-summary {
+  position: absolute;
+  bottom: 0%;              /* 💡 % 단위로 변경 */
+  left: 50%;                 /* 💡 % 단위로 변경 */
+  transform: translateX(-50%);
+  width: 88.5%;              /* 💡 % 단위로 변경 */
+  height: 12.8%;             /* 💡 % 단위로 변경 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.s8-summary-text {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 1.35vw;         
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.65;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================*/
+.page s9 {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-image: url('../img/team3/슬라이드9.PNG'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #0b0c10; 
+}
+
+/* --------------------------------------------------------------------------
+   ★ 유튜브 비디오 컨테이너 (정중앙 배치 및 크기 극대화)
+   -------------------------------------------------------------------------- */
+.s9-video-container {
+  position: absolute;
+  
+  /* 💡 % 단위로 화면 정확히 정중앙 배치 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* 💡 영상을 크게 만들기 위해 화면 가로의 80%로 크기 확장 */
+  width: 80%; 
+  
+  /* 💡 16:9 비디오 황금 비율 자동 유지 */
+  aspect-ratio: 16 / 9; 
+  
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7); /* 커진 영상에 맞게 그림자 강조 */
+  border-radius: 12px; /* 모서리를 둥글게 깎아 몰입감 상승 */
+  overflow: hidden;
+}
+
+/* 컨테이너 내부에서 iframe이 % 기반으로 100% 꽉 차게 작동하도록 설정 */
+.s9-video-container iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

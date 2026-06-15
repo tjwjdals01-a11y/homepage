@@ -1,0 +1,1401 @@
+* {
+    margin: 0;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: "Pretender",sans-serif;
+}
+
+body {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+}
+
+section {
+    scroll-snap-align: start;
+}
+
+/* 배경 설정 */
+.s1 {
+    background-image: url('../img/team1/team1.jpg'); /* 배경 이미지 경로 */
+    background-size: cover;
+    background-position: center;
+    font-family: 'Pretendard', 'Inter', sans-serif; /* 네온 느낌에 어울리는 폰트 */
+  color: #ffffff;
+  overflow: hidden;
+}
+/* --- 중앙 타이틀 그룹 조절 --- */
+.s1-title-group {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  
+  /* ⭐ 이 수치를 조절하여 무한대 심볼 아래 위치를 잡으세요 */
+  top: 70%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.s1-main-title {
+  font-size: 3.5vw; /* 화면 너비에 비례한 크기 */
+  font-weight: 900;
+  margin-bottom: 15px;
+  letter-spacing: -0.02em;
+  /* 약간의 텍스트 글로우 효과 (선택 사항) */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.s1-sub-title {
+  font-size: 1.8vw;
+  font-weight: 700;
+  color: #00f2ff; /* 이미지의 민트/아쿠아 네온 컬러 반영 */
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+}
+
+/* --- 좌측 하단 시스템 텍스트 조절 --- */
+.s1-system-info {
+  position: absolute;
+  bottom: 3%;
+  left: 5%;
+  font-size: 0.9vw;
+  font-family: monospace; /* 시스템 느낌을 위한 고정폭 폰트 */
+  color: rgba(255, 255, 255, 0.4); /* 살짝 투명하게 */
+  letter-spacing: 0.05em;
+}
+
+/*--------------------------------------------*/
+/* 배경 설정 */
+.s2 {
+    /* ⭐ 중요: 자식 요소들이 이 섹션 안에서만 움직이도록 기준점 설정 */
+    position: relative; 
+    
+    /* ⭐ 중요: 섹션이 화면 하나를 꽉 채우도록 높이 설정 */
+    width: 100%;
+    height: 100vh; 
+
+    background-image: url('../img/team1/team2.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Pretendard', 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* --- 좌측 텍스트 그룹 조절 --- */
+.s2-left-content {
+    position: absolute;
+    /* 이제 .s2 섹션의 왼쪽 상단을 기준으로 10%, 8% 위치에 배치됩니다 */
+    top: 10%;
+    left: 8%;
+    width: 40%;
+}
+
+.s2-main-title {
+    font-size: 3.2vw;
+    font-weight: 800;
+    color: #00f2ff;
+    line-height: 1.2;
+    margin-bottom: 80px;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+.s2-info-item {
+    margin-bottom: 30px;
+}
+
+.s2-label {
+    display: block;
+    font-size: 1.4vw;
+    font-weight: 800;
+    color: #00f2ff;
+    margin-bottom: 1px;
+}
+
+.s2-label1 {
+    display: block;
+    font-size: 1.4vw;
+    font-weight: 800;
+    color: #00f2ff;
+    margin-bottom: 35px;
+}
+
+.s2-value, .s2-text {
+    font-size: 1.1vw;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #eee;
+    word-break: keep-all;
+}
+
+/* --- 중앙 하단 대사 그룹 조절 --- */
+.s2-quote-group {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    text-align: center;
+}
+
+.s2-quote {
+    font-size: 1.3vw;
+    font-weight: 700;
+    color: #00f2ff;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+/* --- 최하단 터미널 푸터 --- */
+.s2-terminal-footer {
+    position: absolute;
+    bottom: 3%;
+    left: 5%;
+    font-size: 0.8vw;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.1em;
+}
+
+/*--------------------------------------------*/
+.page.s3 {
+    position: relative; 
+    width: 100%;
+    height: 100vh; 
+    background-image: url('../img/team1/team3.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Pretendard', 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* 공통 강조 색상 */
+.highlight {
+    color: #00f2ff;
+    font-weight: 800;
+}
+
+/* 메인 타이틀 */
+.s3-main-title {
+    position: absolute;
+    top: 10%;
+    left: 8%;
+    font-size: 2.5vw;
+    font-weight: 800;
+    color: #00f2ff;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+/* 콘텐츠 박스 (그룹) */
+.s3-content-box {
+    position: absolute;
+    width: 38%;
+}
+
+/* 위치 조절 */
+.s3-content-box.left {
+    top: 65%; 
+    left: 8%;
+}
+
+.s3-content-box.right {
+    top: 65%;
+    right: 8%;
+}
+
+/* 소제목 스타일 */
+.s3-sub-title {
+    font-size: 1.8vw;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* ⭐ 줄바꿈 시 들여쓰기를 만들어주는 핵심 설정 */
+.s3-desc {
+    display: flex;           /* 제목과 내용을 가로로 배치 */
+    align-items: flex-start;  /* 위쪽 라인 맞춤 */
+    font-size: 1.1vw;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.s3-desc .highlight {
+    white-space: nowrap;     /* ">> 상태:" 가 밑으로 꺾이지 않게 함 */
+    margin-right: 8px;       /* 머리말과 본문 사이 간격 */
+}
+
+.s3-desc .desc-text {
+    word-break: keep-all;    /* 단어 단위 줄바꿈으로 깔끔하게 */
+}
+
+/* 최하단 푸터 */
+.s3-terminal-footer {
+    position: absolute;
+    bottom: 3%;
+    left: 5%;
+    font-size: 0.8vw;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/*--------------------------------------------*/
+.page.s4 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/슬라이드4.JPG');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* --- 타이틀 및 개별 색상 설정 --- */
+.page.s4 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team4.JPG');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* --- 타이틀 및 개별 색상 설정 --- */
+.s4-main-title {
+  position: absolute;
+  top: 8%;
+  left: 36%;
+  transform: translateX(-50%);
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #00f2ff;
+  text-align: center;
+  width: 100%;
+  text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+/* 이미지와 동일한 4가지 색상 클래스 */
+.c-gray { color: #a0a0a0; }
+.c-blue { color: #00f2ff; }
+.c-orange { color: #ff8c6b; }
+.c-purple { color: #d187ff; }
+
+/* 공통 스텝 박스 설정 */
+.s4-step {
+  position: absolute;
+  width: 22%;
+  /* 🔽 기존 72%에서 76%로 수정하여 아래로 내렸습니다 */
+  top: 76%; 
+  text-align: center;
+}
+
+/* 각 그룹 좌우 위치 */
+.step1 { left: 5%; }
+.step2 { left: 28%; }
+.step3 { left: 51%; }
+.step4 { left: 74%; }
+
+/* 스텝 소제목 스타일 */
+.s4-step-title {
+  font-size: 1.2vw;
+  font-weight: 700;
+  /* 🔼 제목과 본문 사이 간격을 8px로 줄여 일체감을 주었습니다 */
+  margin-bottom: 8px; 
+  word-break: keep-all;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* 스텝 상세 설명 스타일 */
+.s4-step-desc {
+  font-size: 0.85vw; /* 가독성을 위해 살짝 키움 */
+  line-height: 1.4;
+  color: #eee;
+  word-break: keep-all;
+  padding: 0 10px;
+}
+
+/* 최하단 푸터 */
+.s4-terminal-footer {
+  position: absolute;
+  bottom: 3%;
+  left: 5%;
+  font-size: 0.8vw;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/*--------------------------------------------*/
+.page.s5 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team5.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 메인 타이틀 - 화면 가로 중앙 기준 */
+.s5-main-title {
+  position: absolute;
+  top: 8%; /* 상단에서부터의 거리 */
+  left: 34%;
+  transform: translateX(-50%);
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #00f2ff;
+  text-align: center;
+  width: 100%;
+  text-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+}
+
+/* 텍스트 그룹 공통 설정 (전체 덩어리 위치) */
+.s5-box {
+  position: absolute;
+  width: 18%;   
+  top: 32%;      /* 덩어리 전체의 기준 높이 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+/* 📍 큰 글씨(제목) 개별 설정 섹션 */
+/* position: relative를 사용하여 그룹 내에서 제목만 따로 움직입니다. */
+.s5-box-title {
+  position: relative; 
+  font-size: 1.25vw;
+  font-weight: 800;
+  text-align: center;
+  word-break: keep-all;
+  width: 100%;
+}
+
+/* 1번 박스 제목 위치 */
+.step1 .s5-box-title {
+  top: 90px;   /* +는 아래로, -는 위로 */
+  left: -15px;  /* +는 오른쪽으로, -는 왼쪽으로 */
+  color: #00f2ff;
+}
+
+/* 2번 박스 제목 위치 */
+.step2 .s5-box-title {
+  top: 90px; 
+  left: 22px; 
+  color: #00f2ff;
+}
+
+/* 3번 박스 제목 위치 */
+.step3 .s5-box-title {
+  top: 90px; 
+  left: 40px; 
+  color: #00f2ff;
+}
+
+/* 4번 박스 제목 위치 (핑크색) */
+.step4 .s5-box-title {
+  top: 90px; 
+  left: 50px; 
+  color: #ff2df0;
+}
+
+/* -------------------------------------------------- */
+/* [공통] 본문 리스트 스타일 */
+.s5-box-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5vw 0 0 0; 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative; /* 위치 조절의 기준이 됩니다 */
+}
+
+/* [공통] 리스트 항목 스타일 */
+.s5-box-list li {
+  font-size: 0.7vw;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 1.2vw;
+  color: #eee;
+  /* 기본 위치값 (전체 공통 적용) */
+  bottom: -100px; 
+  left: 2%;
+}
+
+/* -------------------------------------------------- */
+/* 📍 3, 4번 본문 개별 위치 수정 섹션 */
+
+/* 3번 박스 본문만 따로 움직이기 */
+.step2 .s5-box-list li {
+  bottom: -100px; /* 숫자를 더 작게(예: -100px) 하면 더 아래로 내려갑니다 */
+  left: 10%;    /* 숫자를 변경해서 좌우 위치를 맞추세요 */
+}
+
+.step3 .s5-box-list li {
+  bottom: -100px; /* 숫자를 더 작게(예: -100px) 하면 더 아래로 내려갑니다 */
+  left: 10%;    /* 숫자를 변경해서 좌우 위치를 맞추세요 */
+}
+
+/* 4번 박스 본문만 따로 움직이기 (핑크 박스) */
+.step4 .s5-box-list li {
+  bottom: -100px; /* 숫자를 더 작게(예: -100px) 하면 더 아래로 내려갑니다 */
+  left: 15%;    /* 숫자를 변경해서 좌우 위치를 맞추세요 */
+}
+/* -------------------------------------------------- */
+
+/* 불렛 포인트 (■) */
+.s5-box-list li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 0.1vw;
+  font-size: 0.6vw;
+  color: #00f2ff;
+}
+
+/* 핑크 박스 전용 불렛 색상 */
+.pink-accent .s5-box-list li::before { 
+  color: #ff2df0; 
+}
+
+
+/* -------------------------------------------------- */
+/* 섹션 배경 설정 */
+.s6-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team6.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 메인 타이틀 위치 및 스타일 */
+.s6-main-title {
+  position: absolute;
+  width: 100%;
+  top: 4%; 
+  left: 8%;
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.05em;
+}
+
+/* 📍 제목 중 강조 부분 색상 (#00f2ff) */
+.s6-main-title .highlight {
+  color: #00f2ff;
+}
+
+/* 텍스트 그룹 공통 설정 */
+.s6-group {
+  position: absolute;
+  width: 38%; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 📍 1번 그룹(왼쪽) 위치 조절 */
+.pos1 {
+  /* 글자들을 아래로 내리기 위해 top 수치를 키웠습니다 (65% -> 78%) */
+  top: 78%;   
+  left: 27%;  
+  transform: translate(-50%, -50%); 
+}
+
+/* 📍 2번 그룹(오른쪽) 위치 조절 */
+.pos2 {
+  /* 동일하게 아래로 배치 (65% -> 78%) */
+  top: 78%;   
+  left: 73%;  
+  transform: translate(-50%, -50%);
+}
+
+/* 소제목 스타일 */
+.s6-sub-title {
+  font-size: 1.5vw;
+  font-weight: 800;
+  color: #00f2ff; 
+  margin-bottom: 1.5vw;
+  word-break: keep-all;
+}
+
+/* 본문 설명 스타일 */
+.s6-desc {
+  font-size: 0.9vw;
+  line-height: 1.6;
+  color: #ececec;
+  font-weight: 400;
+  width: 400%; 
+  word-break: keep-all;
+}
+
+/* -------------------------------------------------- */
+/* 섹션 배경 설정 */
+.s7-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team7.JPG');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+/* 메인 타이틀 스타일 */
+.s7-main-title {
+  position: absolute;
+  width: 100%;
+  top: 4%; 
+  left: 8%;
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #00f2ff;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+}
+
+/* 📍 하단 텍스트 그룹 (전체 뭉치 위치 설정) */
+.s7-content-group {
+  position: absolute;
+  width: 90%;      
+  left: 50%;       
+  /* 💡 기존 80%에서 83%로 수정하여 아래로 조금 더 내렸습니다. */
+  top: 83%;        
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;       
+}
+
+/* 각 줄 설정 */
+.s7-info-row {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* 세로 막대(|) 및 라벨 스타일 */
+.s7-label {
+  font-weight: 800;
+  font-size: 1.1vw;
+  color: #00f2ff;
+  white-space: nowrap;
+  margin-right: 8px;
+  position: relative;
+  padding-left: 15px;
+}
+
+/* 하늘색 세로선(|) 구현 */
+.s7-label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 3px;
+  height: 60%;
+  background-color: #00f2ff;
+}
+
+/* 본문 설명 텍스트 스타일 */
+.s7-text {
+  font-size: 1.1vw;
+  color: #ececec;
+  font-weight: 500;
+}
+
+/* -------------------------------------------------- */
+/* 8페이지 배경 및 전체 설정 */
+.s8-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team8.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+/* 메인 타이틀 스타일 */
+.s8-main-title {
+  position: absolute;
+  width: 100%;
+  top: 4%; 
+  left: 8%;
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #00f2ff;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+}
+
+/* 📍 [추가] 왼쪽 레이어 설명 그룹 위치 설정 */
+.s8-layer-info {
+  position: absolute;
+  /* 💡 직접 움직이려면 아래 top, left 값을 수정하세요 */
+  top: 50%; 
+  left: 48%; 
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4vw; /* 레이어 간 간격 (이미지 층 높이에 맞춰 조절) */
+  text-align: left;
+}
+
+.layer-item {
+  font-size: 1.2vw;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.layer-label {
+  color: #00f2ff; /* 하늘색 강조 */
+  font-weight: 700;
+  display: block; /* 라벨과 내용을 줄바꿈 (이미지 디자인 반영) */
+}
+
+/* 오른쪽 텍스트 그룹 공통 설정 */
+.s8-group {
+  position: absolute;
+  width: 33%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 각 설명 박스별 위치 */
+.item1 { top: 29%; left: 76%; transform: translate(-50%, -50%); }
+.item2 { top: 54%; left: 76%; transform: translate(-50%, -50%); }
+.item3 { top: 84%; left: 76%; transform: translate(-50%, -50%); }
+
+.s8-desc {
+  font-size: 0.9vw;
+  line-height: 1.6;
+  color: #ececec;
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+.highlight {
+  color: #00f2ff;
+  font-weight: 800;
+  margin-right: 5px;
+}
+
+/* -------------------------------------------------- */
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 9페이지 전체 배경 설정 */
+.page.s9 {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-color: #0b0f19; /* 배경 이미지 유실을 대비한 사이버펑크 딥블루 */
+    background-image: url('../img/team1/team9.jpg'); /* 제작하신 배경 이미지 경로 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Pretendard', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================
+   1. 상단 메인 타이틀 스타일 (네온 그라데이션)
+   ========================================== */
+.s9-main-title {
+    position: absolute;
+    top: 5vh;   /* 화면 상단에서의 위치 */
+    left: 50%;
+    transform: translateX(-50%); /* 정확한 가로 정중앙 정렬 */
+    width: 90vw;
+    text-align: center;
+    font-size: 2.8vw;
+    font-weight: 800;
+    
+    /* 텍스트 그라데이션 효과 (민트그린에서 핑크네온으로) */
+    background: linear-gradient(to right, #00f2ff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* 네온 발광 광채 효과 */
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+}
+
+/* ==========================================
+   2. 중앙 비교 이미지 자막 레이아웃
+   ========================================== */
+.s9-label-group {
+    position: absolute;
+    top: 66vh; /* 배경 이미지 내 '도시 그림' 바로 아래에 오도록 세로축 설정 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88vw; /* 좌우 자막의 벌어짐 정도를 결정 */
+    display: flex;
+    justify-content: space-between;
+}
+
+.s9-label-col {
+    width: 44%; /* 하단 텍스트 상자들과 나란히 라인을 맞추기 위한 너비 */
+    text-align: center;
+    font-size: 1.4vw;
+    font-weight: 700;
+    color: #cccccc; /* 기본 은회색 */
+}
+
+/* 오른쪽 자막은 네온 하늘색으로 강조 */
+.label-right {
+    color: #00f2ff;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.5);
+}
+
+/* ==========================================
+   3. 하단 텍스트 레이아웃 (좌우 완전 분리 컴포넌트)
+   ========================================== */
+
+/* [왼쪽 그룹] 고정 컨테이너 위치 (역할, 글리치 효과 묶음) */
+.s9-bottom-container {
+    position: absolute;
+    bottom: 5vh; 
+    left: 7vw; 
+    width: 44%; 
+}
+
+/* 왼쪽 정렬용 세팅 */
+.s9-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2vh;  
+    text-align: left;
+}
+/* 📍 [독립 커스텀] 우측 문단 위치 조절 구역 (Iridescent Lighting 전용) */
+.col-right-custom {
+    position: absolute;
+    top: 80vh;  
+    
+    /* 💡 [좌우 위치 조절] 이 vw 값을 줄일수록 글자가 왼쪽으로 슥 이동합니다. */
+    left: 52vw;   
+    
+    /* 💡 [가로 폭 너비] 글자가 가로로 늘어나는 상자의 범위(너비)입니다. */
+    width: 44%;   
+    
+    text-align: left;
+}
+
+/* ==========================================
+   텍스트 세부 디자인 (두 번째 이미지 완벽 동기화)
+   ========================================== */
+   /* ==========================================
+   텍스트 세부 디자인 (좌측 라인 정렬 매칭)
+   ========================================== */
+
+/* 본문 문단 스타일 */
+.s9-desc {
+    font-size: 0.8vw; 
+    line-height: 1.6;  
+    color: #ffffff;    
+    font-weight: 500;
+    word-break: keep-all;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.15);
+    margin: 0;
+    
+    /* 💡 문단 전체를 플렉스 박스로 만들어 타이틀과 본문을 위아래로 깔끔하게 분리합니다. */
+    display: flex;
+    flex-direction: column;
+    gap: 0.6vh; /* 타이틀과 아래 흰 글씨 사이의 미세한 간격 */
+}
+
+/* 하늘색 소제목 (네온 발광 효과) */
+.highlight-cyan {
+    color: #00f2ff;
+    font-weight: 800;
+    font-size: 1.2vw;
+    
+    /* 💡 타이틀을 단독 한 줄로 처리하여 본문이 무조건 다음 줄(왼쪽 라인)부터 시작하게 만듭니다. */
+    display: block; 
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.7);
+}
+/* -------------------------------------------------- */
+/* 10페이지 전체 배경 설정 */
+.s10-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team10.jpg'); /* 실제 이미지 경로 */
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 메인 타이틀 */
+.s10-main-title {
+  position: absolute;
+  width: 100%;
+  top: 7%;
+  text-align: center;
+  font-size: 2.8vw;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+}
+
+/* 텍스트 그룹 공통 (박스 안 글자 뭉치) */
+.s10-group {
+  position: absolute;
+  width: 38%; /* 박스 가로 폭에 맞춰 조レン */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+  z-index: 10;
+  transform: translate(-50%, -50%); /* 기준점을 중앙으로 설정 */
+}
+
+/* 📍 왼쪽 글자 뭉치 위치 (최고의 기술) */
+.box-left {
+  top: 78%;  /* 이미지 박스 중앙 높이에 맞춰 조절 */
+  left: 27.5%; /* 왼쪽 박스 가로 위치 */
+}
+
+/* 📍 오른쪽 글자 뭉치 위치 (가장 힘들었던 순간) */
+.box-right {
+  top: 80%; 
+  left: 78.5%;
+}
+
+/* 소제목 스타일 */
+.s10-sub-title {
+  font-size: 1.6vw;
+  font-weight: 800;
+  color: #00f2ff; /* 기본 하늘색 */
+  margin-bottom: 25px;
+}
+
+.s10-sub-title.yellow {
+  color: #ffde00; /* 오른쪽 박스용 노란색 */
+  left: 15%;
+}
+
+/* 본문 텍스트 스타일 */
+.s10-desc {
+  font-size: 0.95vw;
+  line-height: 1.6;
+  color: #ececec;
+  font-weight: 500;
+  word-break: keep-all;
+  margin: 0;
+}
+
+/* 강조 텍스트 (색상별) */
+.highlight-blue {
+  color: #00f2ff;
+  font-weight: 700;
+  display: block; /* 한 줄 차지하도록 설정 */
+  margin-bottom: 2px;
+}
+
+.highlight-yellow {
+  color: #ffde00;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* -------------------------------------------------- */
+/* 11페이지 전체 배경 */
+.s11-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team11.jpg'); /* 실제 이미지 경로 */
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 메인 타이틀 (이미지 상단 배치) */
+.s11-main-title {
+  position: absolute;
+  width: 100%;
+  top: 4%;
+  text-align: center;
+  font-size: 2.5vw;
+  font-weight: 800;
+  color: #ffffff;
+  /* 살짝의 네온 효과 */
+  text-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+}
+
+/* --- [왼쪽] 순환 구조 위치 (정밀 조정) --- */
+.s11-cycle-text {
+  position: absolute;
+  font-size: 1.1vw;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: translate(-50%, -50%);
+}
+
+.t-human { top: 36%; left: 28%; color: #fff; }
+.t-ai { top: 56%; left: 36%; text-align: right; color: #fff; }
+.t-gap { top: 77%; left: 28%; color: #fff; }
+.t-iteration { top: 56%; left: 19%; text-align: left; color: #fff; }
+
+/* --- [오른쪽] 박스 그룹 위치 (이미지상의 오른쪽 정렬 반영) --- */
+.s11-group {
+  position: absolute;
+  width: 38%; /* 박스 내부 너비 */
+  left: 77.5%; /* 이미지 오른쪽 박스 중앙 위치로 이동 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+  transform: translate(-50%, -50%);
+}
+
+/* 세로 위치 조절 */
+.box-cyan { top: 26%; right: 56%; }
+.box-pink { top: 50%; }
+.box-yellow { top: 80%; }
+
+/* 소제목 스타일 및 정확한 네온 색상 */
+.s11-sub-title {
+  font-size: 1.55vw;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* 이미지와 동일한 Hex Color 적용 */
+.cyan { color: #58f8ff; }   /* 밝은 사이안 */
+.pink { color: #ff55ff; }   /* 강렬한 핫핑크 */
+.yellow { color: #ffeb3b; } /* 선명한 옐로우 */
+
+/* 본문 텍스트 (흰색에 가까운 회색으로 가독성 확보) */
+.s11-desc {
+  font-size: 0.95vw;
+  line-height: 1.6;
+  color: #e0e0e0;
+  font-weight: 500;
+  word-break: keep-all;
+  margin: 0;
+}
+
+/* -------------------------------------------------- */
+/* 배경 및 섹션 설정 */
+.s12-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team12.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 텍스트 그룹 전체 제어 박스 */
+.s12-bg .content-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* --- [상단] 메인 타이틀 --- */
+.s12-main-title {
+  position: absolute;
+  width: 100%;
+  top: 5.5%;
+  text-align: center;
+  font-size: 2.5vw;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.s12-main-title .cyan { color: #58f8ff; text-shadow: 0 0 10px rgba(88, 248, 255, 0.6); }
+.s12-main-title .pink { color: #ff55ff; text-shadow: 0 0 10px rgba(255, 85, 255, 0.6); }
+
+/* --- [중앙] 마스터피스 텍스트 (수정 완료) --- */
+.s12-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: black;
+}
+
+.s12-center-text p {
+  font-size: 2.2vw;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.s12-center-text .masterpiece {
+  font-size: 4.5vw; /* 이미지 비중을 고려해 크기 상향 */
+  font-weight: 900;
+  display: block;
+  margin-top: 0.5vh;
+
+  /* 텍스트 그라데이션 핵심 코드 */
+  background: linear-gradient(to right, #58f8ff, #ff55ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* 약간의 광채 효과 */
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
+/* --- [하단] 설명 문구 영역 --- */
+.s12-description-area {
+  position: absolute;
+  width: 100%;
+  bottom: 8%;
+  text-align: center;
+}
+
+.desc-line {
+  font-size: 1.1vw;
+  line-height: 1.8;
+  margin-bottom: 0.5vh;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 강조 효과 */
+.pink-underline {
+  border-bottom: 0.15vw solid #ff55ff;
+  padding-bottom: 2px;
+}
+
+.yellow-marker {
+  background: linear-gradient(transparent 70%, rgba(255, 230, 0, 0.3) 30%);
+  font-weight: 700;
+}
+
+/* -------------------------------------------------- */
+/* 13페이지 배경 설정 */
+.s13-bg {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url('../img/team1/team13.jpg'); /* 경로 확인 필요 */
+  background-size: cover;
+  background-position: center;
+  font-family: 'Pretendard', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 전체 텍스트 레이어 */
+.s13-bg .content-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* 상단 메인 타이틀 */
+.s13-main-title {
+  position: absolute;
+  width: 100%;
+  top: 8%;
+  text-align: center;
+  font-size: 3.5vw;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+/* 중앙 코어 로고 */
+.s13-core-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1.1;
+}
+.s13-core-logo p { font-size: 2.2vw; font-weight: 900; margin: 0; letter-spacing: 2px; }
+
+/* 공통 그룹 스타일 */
+.info-group {
+  position: absolute;
+  width: 25vw; /* 텍스트 너비 제어 */
+}
+
+.sub-title {
+  font-size: 1.6vw;
+  font-weight: 800;
+  margin-bottom: 1.5vh;
+}
+
+.desc {
+  font-size: 1vw;
+  line-height: 1.6;
+  font-weight: 500;
+  color: #e0e0e0;
+  word-break: keep-all;
+}
+
+/* --- [각 그룹 위치 조정] --- */
+
+/* 왼쪽 상단 */
+.pos-left {
+  top: 40%;
+  left: 10%;
+  text-align: right;
+}
+
+/* 오른쪽 상단 */
+.pos-right {
+  top: 40%;
+  right: 10%;
+  text-align: left;
+}
+
+/* 하단 중앙 */
+.pos-bottom {
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45vw; /* 하단은 좀 더 넓게 */
+  text-align: center;
+}
+
+/* --- [컬러 포인트] --- */
+.cyan { color: #00f2ff; text-shadow: 0 0 10px rgba(0, 242, 255, 0.6); }
+.pink { color: #ff00ff; text-shadow: 0 0 10px rgba(255, 0, 255, 0.6); }
+.yellow { color: #ffe600; text-shadow: 0 0 10px rgba(255, 230, 0, 0.6); }
+
+/* -------------------------------------------------- */
+/* ==========================================
+   14페이지 기본 컨테이너 & 배경화면 초기화
+   ========================================== */
+.page.s14 {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-color: #080b11; /* 기본 어두운 배경색 */
+    background-image: url('../img/team1/team14.jpg'); /* 슬라이드14 배경 이미지 경로 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================
+   상단 메인 타이틀 (네온 사이언 효과)
+   ========================================== */
+.s14-main-title {
+    position: absolute;
+    top: 6.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    font-size: 2.5vw;
+    font-weight: 800;
+    color: #00f2ff;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+    margin: 0;
+}
+
+/* ==========================================
+   내부 텍스트 서체 및 컬러 스타일 정의
+   ========================================== */
+.s14-desc {
+    font-size: 0.88vw;    /* 고해상도 모니터 대응 글자 크기 */
+    line-height: 1.65;    /* 가독성을 높인 줄간격 */
+    color: #ffffff;       /* 기본 설명글: 순백색 */
+    font-weight: 500;
+    word-break: keep-all; /* 단어 단위 줄바꿈으로 깔끔하게 정렬 */
+    margin: 0;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* 상단 파트: 네온 사이언 소제목 강조 */
+.highlight-cyan {
+    color: #00f2ff;
+    font-weight: 800;
+    font-size: 0.95vw;
+    margin-right: 0.3vw;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.7);
+}
+
+/* 하단 파트: 네온 마젠타 소제목 강조 */
+.highlight-magenta {
+    color: #ff00ff;
+    font-weight: 800;
+    font-size: 0.95vw;
+    margin-right: 0.3vw;
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.7);
+}
+
+/* ==========================================
+   📍 [텍스트 그룹 위치 제어판]
+   여기서 각 그룹 클래스의 top, left 값을 조절하여 글을 배치하세요.
+   ========================================== */
+
+/* 4개 그룹 공통 분모 (배경 그래픽 아이콘 우측에 맞춰 안착) */
+.tech-group {
+    position: absolute;
+    width: 23.5vw; /* 아이콘 뒤의 여백 경계선까지 글이 부드럽게 떨어지도록 너비 제한 */
+    text-align: left;
+}
+
+/* --- 상단 라인 (Top 라인 34vh 기준 정렬) --- */
+
+/* [1] 좌측 상단 (AI 렌더링 정교화) */
+.tech-group.top-left {
+    top: 20vh;   /* 위아래 높이 조절 */
+    left: 33vw;  /* 좌우 위치 조절 */
+}
+
+/* [2] 우측 상단 (인터랙티브 웹) */
+.tech-group.top-right {
+    top: 20vh;   
+    left: 65.2vw;
+}
+
+/* --- 하단 라인 (Bottom 라인 71.5vh 기준 정렬) --- */
+
+/* [3] 좌측 하단 (숏폼 마케팅) */
+.tech-group.bottom-left {
+    top: 62vh; 
+    left: 33vw;
+}
+
+/* [4] 우측 하단 (글로벌 로컬라이징) */
+.tech-group.bottom-right {
+    top: 60vh; 
+    left: 65vw;
+}
+
+   ========================================================================== */
+/* ==========================================
+   15페이지 전체 영역 및 배경 이미지 가두기 (우선순위 상향)
+   ========================================== */
+.page.s15 {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    box-sizing: border-box;
+    background-image: url('../img/team1/team16.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+    
+    /* 레이아웃 분리 및 튕김 방지 */
+    isolation: isolate;
+    transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================
+   상단 메인 타이틀
+   ========================================== */
+body .s15-main-title {
+    position: absolute;
+    top: 6.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    font-size: 2.5vw;
+    font-weight: 800;
+    color: #00f2ff;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+    margin: 0;
+    z-index: 10;
+}
+
+/* 비디오 상단 레이블 */
+body .video-sub-title {
+    margin: 0 0 1.5vh 0;
+    text-align: left;
+}
+
+body .highlight-cyan {
+    color: #00f2ff;
+    font-weight: 800;
+    font-size: 1.1vw;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.7);
+}
+
+/* ==========================================
+   📍 [유튜브 영상 위치 제어 세팅]
+   ========================================== */
+body .video-group-container {
+    position: absolute;
+    
+    /* 사이버펑크 대시보드 그래픽 틀에 맞춰 조절하는 좌표계 */
+    top: 22vh;       
+    left: 20vw;      
+    width: 60vw; 
+    
+    z-index: 20;
+}
+
+/* 16:9 유튜브 완벽 반응형 상자 */
+body .video-responsive-wrap {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; 
+    background-color: #000000; 
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+}
+
+body .video-responsive-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
